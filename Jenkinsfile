@@ -65,7 +65,7 @@ pipeline {
       }
       steps {
         withCredentials([
-          file(credentialsId: 'kubeconfig-docker-desktop', variable: 'KUBECONFIG'),
+          file(credentialsId: 'kubeconfig-docker-desktop', variable: 'KUBECONFIG'), // KUBECONFIG에 Jenkins에 등록한 kubeconfig 파일 경로를 넣어줍니다.
           usernamePassword(credentialsId: 'gitops-repo-cred', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')
         ]) {
           sh '''
@@ -103,14 +103,14 @@ pipeline {
     // }
   }
 
-  // post {
-  //   success {
-  //     slackSend(channel: '#deploy', color: 'good',
-  //       message: "✅ ${params.TARGET_ENV} 배포 파이프라인 성공 — ${env.IMAGE_NAME}:${env.IMAGE_TAG}")
-  //   }
-  //   failure {
-  //     slackSend(channel: '#deploy', color: 'danger',
-  //       message: "❌ ${params.TARGET_ENV} 배포 파이프라인 실패 — 빌드 번호 ${env.BUILD_NUMBER}")
-  //   }
-  // }
+  post {
+    success {
+      slackSend(channel: '#deploy', color: 'good',
+        message: "✅ ${params.TARGET_ENV} 배포 파이프라인 성공 — ${env.IMAGE_NAME}:${env.IMAGE_TAG}")
+    }
+    failure {
+      slackSend(channel: '#deploy', color: 'danger',
+        message: "❌ ${params.TARGET_ENV} 배포 파이프라인 실패 — 빌드 번호 ${env.BUILD_NUMBER}")
+    }
+  }
 }
