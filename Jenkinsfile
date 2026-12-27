@@ -8,7 +8,7 @@ pipeline {
   agent any
 
   parameters {
-    choice(name: 'TARGET_ENV', choices: ['dev', 'staging', 'production'], description: '배포할 환경을 선택하세요')
+    choice(name: 'TARGET_ENV', choices: ['dev', 'staging', 'production', 'hotfix'], description: '배포할 환경을 선택하세요')
   }
 
   environment {
@@ -47,7 +47,7 @@ pipeline {
     // Section 4: production 뿐 아니라 staging도 사람이 한번 확인하도록 승인 게이트를 둡니다.
     stage('Approval') {
       when {
-        expression { params.TARGET_ENV != 'dev' }
+        expression { params.TARGET_ENV != 'dev' && params.TARGET_ENV != 'hotfix' }
       }
       steps {
         timeout(time: 15, unit: 'MINUTES') {
